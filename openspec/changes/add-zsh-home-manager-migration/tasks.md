@@ -5,6 +5,7 @@
 - [ ] 1.1 Create `dotfiles/flake.nix` for standalone Home Manager.
 - [ ] 1.2 Pin `nixpkgs` and `home-manager` in `dotfiles/flake.lock`.
 - [ ] 1.3 Define at least one initial `homeConfigurations` target.
+- [ ] 1.4 Define and document the initial `home.stateVersion`.
 
 ## 2. Module structure
 
@@ -27,12 +28,16 @@
 - [ ] 4.5 Preserve Powerlevel10k instant prompt and `.p10k.zsh` sourcing.
 - [ ] 4.6 Preserve `EDITOR`, `VISUAL`, `PAGER`, and `LESS` environment variables.
 - [ ] 4.7 Preserve login-shell `TERM` behavior without breaking tmux.
+- [ ] 4.8 Guard optional Cargo and fnm initialization so fresh machines do not fail when those tools are absent.
+- [ ] 4.9 Remove the current `nvim --listen 0.0.0.0:16667` alias from the migrated configuration.
+- [ ] 4.10 Avoid hardcoded `/home/vex9z7` paths in migrated shell snippets.
 
 ## 5. Antidote
 
 - [ ] 5.1 Choose and document the Antidote management approach.
 - [ ] 5.2 Ensure plugin list source is managed declaratively.
 - [ ] 5.3 Ensure plugin bundle generation is reproducible or clearly triggered.
+- [ ] 5.4 Ensure a fresh machine does not silently depend on a pre-existing `~/.antidote` checkout unless that prerequisite is documented.
 
 ## 6. Validation
 

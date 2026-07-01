@@ -37,6 +37,12 @@ The first pass should manage:
 - Antidote plugin list as a managed file
 - packages needed by the shell experience
 
+## Initial Home Manager Settings
+
+The first implementation may target the current user/host explicitly to keep the migration simple. It must still avoid hardcoding `/home/vex9z7` inside shell snippets when `$HOME` or Home Manager variables can be used.
+
+The implementation must set and document `home.stateVersion`. This value is a Home Manager compatibility setting and should not be changed casually after the first successful activation.
+
 ## Portability Notes
 
 The current config contains Debian/Ubuntu-specific command names and paths:
@@ -46,6 +52,12 @@ The current config contains Debian/Ubuntu-specific command names and paths:
 - `/usr/share/doc/fzf/examples/*.zsh`
 
 When tools are installed through Nix, prefer Nix package names and Home Manager integrations. Compatibility aliases may be kept temporarily if they preserve behavior during migration.
+
+For fzf, prefer Home Manager's zsh integration instead of sourcing distro-specific files from `/usr/share/doc/fzf/examples/`.
+
+Optional local initializers must be guarded. For example, Cargo and fnm initialization should not fail on a fresh machine where those tools are not installed yet.
+
+The existing `alias nvim="nvim --listen 0.0.0.0:16667"` should not be migrated. The migrated configuration should leave `nvim` as the normal editor command unless a safer explicit remote-editing setup is designed later.
 
 ## Antidote Strategy
 

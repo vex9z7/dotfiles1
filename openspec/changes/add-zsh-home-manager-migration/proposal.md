@@ -23,6 +23,7 @@ This change establishes the first Home Manager-based migration target for zsh wh
 - Rewriting the Powerlevel10k configuration.
 - Fully migrating every non-zsh dotfile.
 - Aggressive cleanup or behavior changes beyond what is required for portability.
+- Preserving the current `nvim --listen 0.0.0.0:16667` alias; this alias should be removed during migration.
 
 ## Impact
 
