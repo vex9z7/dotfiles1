@@ -3,3 +3,6 @@
 
 # generated font stamp file
 **/fonts/.uuid
+
+# Local task tools
+.tools/
